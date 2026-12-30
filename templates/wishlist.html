@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Wishlist{% endblock %}
+
+{% block content %}
+<section class="container mb-5">
+    <h2 class="mb-4 text-center">Your Wishlist</h2>
+
+    {% if items %}
+    <div class="row g-4">
+        {% for product in items %}
+        <div class="col-md-3">
+            <div class="product-card card h-100 shadow-sm">
+                <img src="{{ url_for('static', filename='images/' + product.image) }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="text-success h5">₹{{ product.price }}
+                        {% if product.old_price %}
+                        <del class="text-muted">₹{{ product.old_price }}</del>
+                        {% endif %}
+                    </p>
+                    <div class="mt-auto d-flex justify-content-between">
+                        <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline-primary btn-sm">View</a>
+                        <a href="{{ url_for('remove_wishlist', id=product.id) }}" class="btn btn-danger btn-sm">Remove</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center">Your wishlist is empty.</p>
+    {% endif %}
+</section>
+{% endblock %}

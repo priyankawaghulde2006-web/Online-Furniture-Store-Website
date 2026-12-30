@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="container mb-5">
+    <h2 class="text-center mb-4">Checkout</h2>
+    {% if items %}
+   <form method="POST" action="{{ url_for('checkout') }}">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" class="form-control" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" name="email" required>
+        </div>
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea class="form-control" name="address" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Payment Method</label>
+            <select class="form-select" name="payment" required>
+                <option value="cod">Cash on Delivery</option>
+                <option value="card">Card Payment</option>
+            </select>
+        </div>
+        <button class="btn btn-success btn-lg">Place Order</button>
+    </form>
+    {% else %}
+    <div class="alert alert-info text-center">Your cart is empty. Add products to checkout.</div>
+    {% endif %}
+</section>
+{% endblock %}

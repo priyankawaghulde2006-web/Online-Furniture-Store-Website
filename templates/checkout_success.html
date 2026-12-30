@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout Success{% endblock %}
+
+{% block content %}
+<section class="container mb-5 text-center">
+    <div class="card shadow-sm p-5">
+        <h2 class="mb-4 text-success">Thank you for your purchase!</h2>
+        <p class="h5 mb-4">Your order has been successfully placed.</p>
+        <p class="h4">Total Paid: ₹{{ total }}</p>
+        <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg mt-4">Continue Shopping</a>
+    </div>
+</section>
+{% endblock %}

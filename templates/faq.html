@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}FAQ{% endblock %}
+
+{% block content %}
+<section class="container my-5">
+    <h2 class="mb-4">Frequently Asked Questions</h2>
+
+    <h5>1. Do you offer Cash on Delivery?</h5>
+    <p>
+        Yes, we provide Cash on Delivery (COD) for most locations across India.
+        COD availability may depend on your pin code.
+    </p>
+
+    <h5>2. How long does delivery take?</h5>
+    <p>
+        Orders are usually delivered within <strong>3–7 business days</strong>.
+        Remote locations may take slightly longer.
+    </p>
+
+    <h5>3. Can I return or replace a product?</h5>
+    <p>
+        Yes, we offer a 7-day return or replacement policy for damaged
+        or defective products.
+    </p>
+
+    <h5>4. Are your products covered under warranty?</h5>
+    <p>
+        Most furniture items come with a limited warranty. Warranty details
+        are mentioned on the product page.
+    </p>
+
+    <h5>5. How can I contact customer support?</h5>
+    <p>
+        You can reach us via the <a href="{{ url_for('contact') }}">Contact Us</a>
+        page or email us at support@furniturestore.com.
+    </p>
+</section>
+{% endblock %}

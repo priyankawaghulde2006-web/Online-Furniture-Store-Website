@@ -1,0 +1,115 @@
+/* ================= General styles ================= */
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar-nav .nav-link:hover {
+    text-decoration: underline;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 20px 0;
+}
+
+/* ================= Card & Product Styles ================= */
+
+/* Uniform card layout for all cards */
+.card, .product-card {
+    min-height: 380px;           /* ensures all cards same height */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover, .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Card image styling */
+.card-img-top {
+    width: 100%;
+    height: 200px;               /* uniform image height */
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.card-img-top:hover {
+    transform: scale(1.05);
+}
+
+/* Card body styling */
+.card-body {
+    flex: 1 1 auto;              /* lets body expand to fill card */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Push buttons to bottom */
+.card-body .mt-auto {
+    margin-top: auto;
+}
+
+/* ================= Product Detail Page ================= */
+.product-detail-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background-color: #f8f9fa;
+    padding: 10px;
+}  
+
+/* ================= Footer ================= */
+
+.footer-link {
+    color: #adb5bd;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-social {
+    font-size: 1.4rem;
+    color: #adb5bd;
+    text-decoration: none;
+}
+
+.footer-social:hover {
+    color: #ffffff;
+}
+footer h5, footer h6 {
+    margin-bottom: 15px;
+}
+
+footer p, footer li {
+    font-size: 0.95rem;
+}
+
+footer hr {
+    opacity: 0.2;
+}
+
+
+/* ================= Responsive tweaks ================= */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-img-top {
+        height: 150px;
+    }
+}
